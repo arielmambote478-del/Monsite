@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de Bibliothèque</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Icônes Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <header>
+            <h1><i class="fas fa-book-open"></i> Ma Bibliothèque</h1>
+            <p class="subtitle">Gérez votre collection de livres</p>
+        </header>
+
+        <!-- Formulaire d'ajout -->
+        <section class="ajout-livre">
+            <h2>📖 Ajouter un livre</h2>
+            <form id="formulaire-livre">
+                <div class="form-group">
+                    <input type="text" id="titre" placeholder="Titre du livre" required>
+                    <input type="text" id="auteur" placeholder="Auteur" required>
+                    <input type="text" id="categorie" placeholder="Catégorie" required>
+                    <button type="submit" class="btn-ajouter">
+                        <i class="fas fa-plus"></i> Ajouter
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Barre de recherche -->
+        <section class="recherche">
+            <input type="text" id="barre-recherche" placeholder="🔍 Rechercher un livre...">
+        </section>
+
+        <!-- Statistiques -->
+        <section class="stats">
+            <div class="stat-card">
+                <i class="fas fa-book"></i>
+                <span id="total-livres">0</span>
+                <p>Total Livres</p>
+            </div>
+            <div class="stat-card disponible">
+                <i class="fas fa-check-circle"></i>
+                <span id="livres-disponibles">0</span>
+                <p>Disponibles</p>
+            </div>
+            <div class="stat-card emprunté">
+                <i class="fas fa-times-circle"></i>
+                <span id="livres-empruntes">0</span>
+                <p>Empruntés</p>
+            </div>
+        </section>
+
+        <!-- Liste des livres -->
+        <section class="liste-livres">
+            <h2>📚 Catalogue</h2>
+            <table id="tableau-livres">
+                <thead>
+                    <tr>
+                        <th>Titre</th>
+                        <th>Auteur</th>
+                        <th>Catégorie</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="corps-tableau">
+                    <!-- Les livres s'afficheront ici -->
+                </tbody>
+            </table>
+            <p id="message-vide" class="message-vide">Aucun livre dans la bibliothèque.</p>
+        </section>
+    </div>
+
+    <!-- Modal de confirmation -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <p id="modal-message"></p>
+            <div class="modal-buttons">
+                <button id="btn-confirmer" class="btn-confirmer">Confirmer</button>
+                <button id="btn-annuler" class="btn-annuler">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
